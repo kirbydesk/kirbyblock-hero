@@ -141,6 +141,17 @@
 					],
 					"default": "disabled"
 				},
+				"blend": {
+					"options": [
+						"normal",
+						"multiply",
+						"screen",
+						"overlay",
+						"color",
+						"darken"
+					],
+					"default": "normal"
+				},
 				"multiline": {
 					"options": [
 						"disabled",

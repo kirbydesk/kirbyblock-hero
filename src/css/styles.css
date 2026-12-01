@@ -102,6 +102,17 @@ section[data-block="hero"] [data-overlay="gradient"][data-overlay-position="righ
 section[data-block="hero"] [data-overlay="gradient"][data-overlay-position="top"]    { inset: 0 0 auto 0; height: var(--overlay-size, 50%); --pw-hero-overlay-direction: to bottom; }
 section[data-block="hero"] [data-overlay="gradient"][data-overlay-position="bottom"] { inset: auto 0 0 0; height: var(--overlay-size, 50%); --pw-hero-overlay-direction: to top; }
 
+/* a heading's marking with an effect (Pagewizard: data-blend) blends with
+   the picture: the content may then not be a layer of its own (z-index
+   would shut the picture out) – background and overlay go below it
+   instead, inside the hero */
+section[data-block="hero"]:has([data-blend]) {
+	isolation: isolate;
+	[data-field="background-image"], [data-field="background-video"] { z-index: -2; }
+	[data-overlay] { z-index: -1; }
+	[data-layout="grid"] { z-index: auto; }
+}
+
 /*------------------------------------------------------------------------------------------------
 	Hero Grid (Content Layer)
 ------------------------------------------------------------------------------------------------*/
