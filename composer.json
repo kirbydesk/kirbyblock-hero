@@ -12,14 +12,15 @@
 	"authors": [
 		{
 			"name": "Christian Fickinger",
-      "email": "hello@kirbydesk.com",
-      "homepage": "https://kirbydesk.com"
+			"email": "hello@kirbydesk.com",
+			"homepage": "https://kirbydesk.com"
 		}
 	],
 	"extra": {
 		"installer-name": "kirbyblock-hero"
 	},
 	"require": {
+		"getkirby/cms": "^6.0",
 		"getkirby/composer-installer": "^1.2",
 		"kirbydesk/kirby-pagewizard": "^1.0",
 		"kirbydesk/kirby-projectwizard": "^1.0"
