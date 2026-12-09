@@ -1,0 +1,19 @@
+---
+# a graphic above the hero's texts (logo, seal …): kept as it is – no resizing,
+# no conversion, so an SVG stays sharp and a transparent PNG transparent
+title: kirbyblock-hero.file.graphic
+options:
+  changeTemplate: false
+accept:
+  mime: image/*
+tabs:
+  image:
+    label: pw.tab.image
+    icon: image
+    fields:
+      headlineImage:
+        extends: pagewizard/headlines/image
+      imageTitle:
+        extends: pagewizard/fields/image-title
+        help: kirbyblock-hero.graphic.title.help
+  legal: tabs/files/legal

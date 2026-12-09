@@ -78,6 +78,25 @@ echo ' data-h="'.$block->positionhorizontal()->value().'"';
 echo ' data-v="'.$block->positionvertical()->value().'"';
 echo '>'."\n";
 
+// Graphic above the texts (logo, seal …): at most its size wide, narrower
+// on small screens; alt text its title (empty: decoration)
+$graphic = $block->graphic()->toFiles()->first();
+if ($graphic):
+	$gSize    = min(40, max(4, (float) ($block->graphicsize()->isNotEmpty() ? $block->graphicsize()->value() : 18)));
+	$gSpacing = min(6, max(0, (float) ($block->graphicspacing()->isNotEmpty() ? $block->graphicspacing()->value() : 1.5)));
+	$gAlign   = in_array($block->graphicalign()->value(), ['left', 'center', 'right'], true) ? $block->graphicalign()->value() : 'left';
+	$gAlt     = trim((string) $graphic->content()->get('imagetitle')->value());
+	// a raster image: twice its largest width (sharp on retina), as WebP;
+	// an SVG as it is
+	$gSrc     = $graphic->extension() === 'svg' ? $graphic->url() : $graphic->thumb(['width' => (int) round($gSize * 16 * 2), 'format' => 'webp'])->url();
+	echo '<img data-field="graphic" data-align="' . $gAlign . '"';
+	echo ' src="' . htmlspecialchars($gSrc, ENT_QUOTES) . '"';
+	echo ' alt="' . htmlspecialchars($gAlt, ENT_QUOTES) . '"';
+	if ($graphic->width() > 0 && $graphic->height() > 0) echo ' width="' . $graphic->width() . '" height="' . $graphic->height() . '"';
+	echo ' style="--graphic-size:' . $gSize . 'rem;--graphic-spacing:' . $gSpacing . 'rem"';
+	echo ' loading="eager">' . "\n";
+endif;
+
 // Tagline
 if (!empty($settings['tagline'])):
 	snippet('tagline', ['content' => $block]);

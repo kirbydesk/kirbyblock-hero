@@ -1,4 +1,7 @@
 <?php return [
+	// a graphic above the texts (Content tab: graphic)
+	'files/pwGraphic' => __DIR__ . '/../blueprints/graphic.yml',
+
 	'blocks/pwhero' => pwBlueprint::main('pwhero', function ($cfg) {
 		$defaults   = $cfg['defaults'];
 		$effectsVis = $cfg['effects'];
@@ -40,7 +43,59 @@
 		return [
 			'name'          => 'kirbyblock-hero.name',
 			'icon'          => 'star',
-			'contentFields' => pwBlueprint::stdContent($cfg, ['tagline', 'heading', 'editor', 'buttons']),
+			// a graphic above the texts (logo, seal …), its size, alignment and
+			// space below – the settings shown whether or not one is chosen
+			// (Kirby's "when" can't ask for a chosen file)
+			'contentFields' => [
+				'graphic' => [
+					'label'     => 'kirbyblock-hero.graphic',
+					'type'      => 'files',
+					'multiple'  => false,
+					'layout'    => 'list',
+					'uploads'   => 'pwGraphic',
+					'query'     => 'page.images.template("pwGraphic")',
+					'empty'     => 'kirbyblock-hero.graphic.empty',
+					'help'      => 'kirbyblock-hero.graphic.help',
+					'translate' => false,
+				],
+				'graphicSize' => [
+					'label'     => 'kirbyblock-hero.graphic-size',
+					'type'      => 'range',
+					'min'       => 4,
+					'max'       => 40,
+					'step'      => 0.5,
+					'default'   => 18,
+					'after'     => 'rem',
+					'width'     => '1/3',
+					'help'      => 'kirbyblock-hero.graphic-size.help',
+					'translate' => false,
+				],
+				'graphicAlign' => [
+					'label'     => 'kirbyblock-hero.graphic-align',
+					'type'      => 'pwchoice',
+					'default'   => 'left',
+					'required'  => true,
+					'reset'     => false,
+					'width'     => '1/3',
+					'translate' => false,
+					'options'   => [
+						['value' => 'left',   'text' => ['*' => 'pw.option.left'],   'icon' => 'text-left'],
+						['value' => 'center', 'text' => ['*' => 'pw.option.center'], 'icon' => 'text-center'],
+						['value' => 'right',  'text' => ['*' => 'pw.option.right'],  'icon' => 'text-right'],
+					],
+				],
+				'graphicSpacing' => [
+					'label'     => 'kirbyblock-hero.graphic-spacing',
+					'type'      => 'range',
+					'min'       => 0,
+					'max'       => 6,
+					'step'      => 0.1,
+					'default'   => 1.5,
+					'after'     => 'rem',
+					'width'     => '1/3',
+					'translate' => false,
+				],
+			] + pwBlueprint::stdContent($cfg, ['tagline', 'heading', 'editor', 'buttons']),
 			'layoutExtras'  => [
 				'headlineContentposition' => ['extends' => 'pagewizard/headlines/contentposition'],
 				'positionHorizontal' => [

@@ -113,6 +113,18 @@ section[data-block="hero"]:has([data-blend]) {
 	[data-layout="grid"] { z-index: auto; }
 }
 
+/* the graphic above the texts (logo, seal …): at most its size wide, never
+   wider than the content; its alignment and the space below as set */
+section[data-block="hero"] [data-field="graphic"] {
+	display: block;
+	width: 100%;
+	max-width: min(var(--graphic-size, 18rem), 100%);
+	height: auto;
+	margin-bottom: var(--graphic-spacing, 1.5rem);
+}
+section[data-block="hero"] [data-field="graphic"][data-align="center"] { margin-inline: auto; }
+section[data-block="hero"] [data-field="graphic"][data-align="right"]  { margin-left: auto; margin-right: 0; }
+
 /* iPhone and iPad: Safari draws a video in a layer of its own that nothing
    blends with – the bars would cover it fully. There they let the video
    shine through instead (-webkit-touch-callout: only Safari on iOS) */
