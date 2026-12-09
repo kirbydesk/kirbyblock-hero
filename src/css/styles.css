@@ -113,6 +113,16 @@ section[data-block="hero"]:has([data-blend]) {
 	[data-layout="grid"] { z-index: auto; }
 }
 
+/* iPhone and iPad: Safari draws a video in a layer of its own that nothing
+   blends with – the bars would cover it fully. There they let the video
+   shine through instead (-webkit-touch-callout: only Safari on iOS) */
+@supports (-webkit-touch-callout: none) {
+	section[data-block="hero"]:has([data-field="background-video"]) [data-blend] > [data-marked-bars] {
+		mix-blend-mode: normal;
+		opacity: 0.75;
+	}
+}
+
 /*------------------------------------------------------------------------------------------------
 	Hero Grid (Content Layer)
 ------------------------------------------------------------------------------------------------*/
