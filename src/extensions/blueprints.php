@@ -44,10 +44,17 @@
 			'name'          => 'kirbyblock-hero.name',
 			'icon'          => 'star',
 			// a graphic above the texts (logo, seal …), its size, alignment and
-			// space below – the settings shown whether or not one is chosen
-			// (Kirby's "when" can't ask for a chosen file)
+			// space below – switched on, the fields appear (off: kept, not shown)
 			'contentFields' => [
+				'graphicShow' => [
+					'label'     => 'kirbyblock-hero.graphic-show',
+					'type'      => 'toggle',
+					'default'   => false,
+					'help'      => 'kirbyblock-hero.graphic-show.help',
+					'translate' => false,
+				],
 				'graphic' => [
+					'when'      => ['graphicShow' => true],
 					'label'     => 'kirbyblock-hero.graphic',
 					'type'      => 'files',
 					'multiple'  => false,
@@ -59,6 +66,7 @@
 					'translate' => false,
 				],
 				'graphicSize' => [
+					'when'      => ['graphicShow' => true],
 					'label'     => 'kirbyblock-hero.graphic-size',
 					'type'      => 'range',
 					'min'       => 4,
@@ -71,6 +79,7 @@
 					'translate' => false,
 				],
 				'graphicAlign' => [
+					'when'      => ['graphicShow' => true],
 					'label'     => 'kirbyblock-hero.graphic-align',
 					'type'      => 'pwchoice',
 					'default'   => 'left',
@@ -85,6 +94,7 @@
 					],
 				],
 				'graphicSpacing' => [
+					'when'      => ['graphicShow' => true],
 					'label'     => 'kirbyblock-hero.graphic-spacing',
 					'type'      => 'range',
 					'min'       => 0,

@@ -79,8 +79,8 @@ echo ' data-v="'.$block->positionvertical()->value().'"';
 echo '>'."\n";
 
 // Graphic above the texts (logo, seal …): at most its size wide, narrower
-// on small screens; alt text its title (empty: decoration)
-$graphic = $block->graphic()->toFiles()->first();
+// on small screens; alt text its title (empty: decoration); only switched on
+$graphic = $block->graphicshow()->toBool() ? $block->graphic()->toFiles()->first() : null;
 if ($graphic):
 	$gSize    = min(40, max(4, (float) ($block->graphicsize()->isNotEmpty() ? $block->graphicsize()->value() : 18)));
 	$gSpacing = min(6, max(0, (float) ($block->graphicspacing()->isNotEmpty() ? $block->graphicspacing()->value() : 1.5)));

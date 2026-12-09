@@ -4,7 +4,9 @@
 	'kirbyblock-hero.ai' => 'Der große Einstiegsbereich ganz oben auf einer Seite: kurze Tagline, starke Hauptüberschrift und ein, zwei Sätze Einleitung. Höchstens einmal verwenden, als ersten Block.',
 
 	/* -------------- Graphic above the texts --------------*/
-	'kirbyblock-hero.graphic' => 'Grafik',
+	'kirbyblock-hero.graphic-show' => 'Grafik',
+	'kirbyblock-hero.graphic-show.help' => 'Eine Grafik über den Texten, z. B. ein Logo. Ausgeschaltet bleibt sie gespeichert, wird aber nicht gezeigt.',
+	'kirbyblock-hero.graphic' => 'Datei',
 	'kirbyblock-hero.graphic.empty' => 'Noch keine Grafik',
 	'kirbyblock-hero.graphic.help' => 'z. B. Logo oder Siegel. PNG, WebP, SVG oder JPG. Transparenz bleibt erhalten.',
 	'kirbyblock-hero.graphic.title.help' => 'Wird als Alternativtext vorgelesen. Leer: Die Grafik gilt als Schmuck und wird übersprungen.',
